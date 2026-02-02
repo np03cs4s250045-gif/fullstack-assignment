@@ -1,0 +1,5 @@
+# Allow images only
+<FilesMatch "\.(jpe?g|png|gif)$">
+    Order Allow,Deny
+    Allow from all
+</FilesMatch>
