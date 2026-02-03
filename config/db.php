@@ -3,11 +3,12 @@
  * Database configuration - Real Estate Listing Platform
  * All table creation and default users are set up here.
  */
+require_once __DIR__ . '/init.php';
 
 define('DB_HOST', 'localhost');
-define('DB_NAME', 'real_estate');
-define('DB_USER', 'root');
-define('DB_PASS', '');
+define('DB_NAME', 'np03cs4s250045');
+define('DB_USER', 'np03cs4s250045');
+define('DB_PASS', 'xTvAXuFepQ');
 
 // Demo agent (for testing)
 define('DEMO_AGENT_EMAIL', 'agent@example.com');
@@ -22,12 +23,21 @@ define('ADMIN_NAME', 'Admin');
 function getDb(): PDO {
     static $pdo = null;
     if ($pdo === null) {
-        ensureDatabaseExists();
         $dsn = 'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8mb4';
-        $pdo = new PDO($dsn, DB_USER, DB_PASS, [
+        $opts = [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-        ]);
+        ];
+        try {
+            $pdo = new PDO($dsn, DB_USER, DB_PASS, $opts);
+        } catch (PDOException $e) {
+            if ($e->getCode() == 1049) {
+                ensureDatabaseExists();
+                $pdo = new PDO($dsn, DB_USER, DB_PASS, $opts);
+            } else {
+                throw $e;
+            }
+        }
         ensureTablesAndUsers($pdo);
     }
     return $pdo;
@@ -40,7 +50,7 @@ function ensureDatabaseExists(): void {
         DB_PASS,
         [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
     );
-    $pdo->exec('CREATE DATABASE IF NOT EXISTS `' . DB_NAME . '`');
+    $pdo->exec('CREATE DATABASE IF NOT EXISTS `' . str_replace('`', '``', DB_NAME) . '`');
 }
 
 function ensureTablesAndUsers(PDO $pdo): void {
