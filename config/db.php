@@ -6,9 +6,9 @@
 require_once __DIR__ . '/init.php';
 
 define('DB_HOST', 'localhost');
-define('DB_NAME', 'np03cs4s250045');
-define('DB_USER', 'np03cs4s250045');
-define('DB_PASS', 'xTvAXuFepQ');
+define('DB_NAME', 'real_estate');
+define('DB_USER', 'root');
+define('DB_PASS', '');
 
 // Demo agent (for testing)
 define('DEMO_AGENT_EMAIL', 'agent@example.com');
